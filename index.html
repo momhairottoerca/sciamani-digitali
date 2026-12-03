@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Messaggio dall'Universo | Sciamani Digitali</title>
+
+<style>
+:root{
+  color-scheme:dark;
+  --violet:#8b5cf6;
+  --gold:#f4cf78;
+  --text:#ffffff;
+  --muted:#c9c3dc;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100svh;
+  background:radial-gradient(circle at 50% 20%,#2a164c 0,#100b22 38%,#05050b 80%);
+  color:var(--text);
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  display:grid;
+  place-items:center;
+  padding:24px;
+}
+
+main{
+  width:min(540px,100%);
+  text-align:center;
+}
+
+.stars{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.45;
+  background-image:radial-gradient(#fff 1px,transparent 1px);
+  background-size:43px 43px;
+}
+
+.orb{
+  width:76px;
+  height:76px;
+  margin:0 auto 18px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-size:38px;
+  background:radial-gradient(circle at 35% 30%,#fff,#c4a5ff 15%,#6d28d9 52%,#170b31 72%);
+  box-shadow:0 0 50px #8b5cf699;
+  animation:pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes pulse{
+  50%{
+    transform:scale(1.06);
+    box-shadow:0 0 80px #a78bfa;
+  }
+}
+
+.eyebrow{
+  color:var(--gold);
+  font-size:.78rem;
+  font-weight:800;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+}
+
+.card{
+  margin-top:14px;
+  padding:28px 22px;
+  border:1px solid #ffffff24;
+  border-radius:24px;
+  background:linear-gradient(180deg,#ffffff12,#ffffff08);
+  box-shadow:0 22px 70px #0008;
+  backdrop-filter:blur(8px);
+}
+
+h1{
+  font-size:clamp(1.8rem,7vw,2.8rem);
+  line-height:1.04;
+  margin:8px 0 14px;
+}
+
+p{
+  color:var(--muted);
+  font-size:1.05rem;
+  line-height:1.45;
+  margin:8px 0 20px;
+}
+
+.screen{display:none}
+
+.screen.active{
+  display:block;
+  animation:show .55s ease both;
+}
+
+@keyframes show{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:none}
+}
+
+button{
+  width:100%;
+  border:0;
+  border-radius:16px;
+  padding:15px 16px;
+  margin-top:10px;
+  font:inherit;
+  font-weight:800;
+  cursor:pointer;
+  color:#100b22;
+  background:linear-gradient(135deg,var(--gold),#fff0ba);
+}
+
+button.choice{
+  color:white;
+  background:#ffffff12;
+  border:1px solid #ffffff22;
+  text-align:left;
+}
+
+.loader{
+  height:4px;
+  border-radius:99px;
+  background:#ffffff18;
+  overflow:hidden;
+  margin:22px 0;
+}
+
+.loader i{
+  display:block;
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,var(--violet),var(--gold));
+  animation:load 1.7s ease forwards;
+}
+
+@keyframes load{to{width:100%}}
+
+.small{
+  font-size:.8rem;
+  color:#928aa8;
+  margin-top:18px;
+}
+
+.final{color:var(--gold)}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<main>
+
+<div class="orb">✦</div>
+
+<div class="eyebrow">Sciamani Digitali</div>
+
+<section class="card">
+
+<div id="s1" class="screen active">
+  <h1>Connessione con l'Universo…</h1>
+  <div class="loader"><i></i></div>
+  <p>Un messaggio sta cercando proprio te.</p>
+</div>
+
+<div id="s2" class="screen">
+  <div class="eyebrow">Nuovo messaggio · Mittente: L'Universo</div>
+  <h1>È da un po' che non mi consulti.</h1>
+  <p>Vuoi sapere cosa ti riserva il futuro?</p>
+  <button type="button" id="open">Sì, mostramelo</button>
+</div>
+
+<div id="s3" class="screen">
+  <h1>Quale parte del tuo futuro vuoi interrogare?</h1>
+
+  <button type="button" class="choice" data-choice="Amore">
+  ❤️ &nbsp; Amore
+  </button>
+
+  <button type="button" class="choice" data-choice="Lavoro">
+  💼 &nbsp; Lavoro
+  </button>
+
+  <button type="button" class="choice" data-choice="Fortuna">
+  ✨ &nbsp; Fortuna
+  </button>
+</div>
+
+<div id="s4" class="screen">
+  <div class="eyebrow">Consulto connesso</div>
+
+  <h1 class="final">Il tuo futuro è pronto a parlare.</h1>
+
+  <p id="picked"></p>
+
+  <h1>Ora alza lo sguardo.</h1>
+
+  <p>
+  Benvenuto nell'era degli
+  <strong>Sciamani Digitali</strong>.
+  </p>
+</div>
+
+</section>
+
+<div class="small">
+Esperienza dimostrativa · Nessun dato personale viene richiesto o memorizzato.
+</div>
+
+</main>
+
+<script>
+(() => {
+
+  const screens = [...document.querySelectorAll('.screen')];
+
+  const show = id => {
+    screens.forEach(x =>
+      x.classList.toggle('active', x.id === id)
+    );
+  };
+
+  setTimeout(() => show('s2'), 1900);
+
+  document
+    .getElementById('open')
+    .addEventListener('click', () => show('s3'));
+
+  document
+    .querySelectorAll('[data-choice]')
+    .forEach(b =>
+      b.addEventListener('click', () => {
+
+        document.getElementById('picked').textContent =
+          'Hai scelto: ' + b.dataset.choice + '.';
+
+        show('s4');
+      })
+    );
+
+})();
+</script>
+
+</body>
+</html>
